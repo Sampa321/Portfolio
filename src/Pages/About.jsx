@@ -549,10 +549,20 @@ export default function About() {
 
       {/* Background Effects */}
 
-      <div className="absolute top-20 left-0 w-72 h-72 bg-blue-600/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-[40%] right-0 w-80 h-80 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-20 left-1/3 w-72 h-72 bg-pink-600/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Purple Cosmic Background Animation */}
+<div className="cosmic-bg" aria-hidden="true">
 
+  {/* Twinkling stars */}
+  <div className="cosmic-star-layer stars-one" />
+  <div className="cosmic-star-layer stars-two" />
+
+  {/* Purple glowing portal */}
+  <div className="cosmic-light-rays" />
+
+  {/* Subtle background grid */}
+  <div className="cosmic-grid" />
+
+</div>
       <div className="relative z-10 max-w-7xl mx-auto">
 
         {/* ================= HEADING ================= */}

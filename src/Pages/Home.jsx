@@ -15,7 +15,8 @@ import {
 
 
 import { Link } from "react-router-dom";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaJava, FaReact, FaNodeJs,FaHtml5, FaCss3Alt, FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiJavascript, SiMongodb, SiExpress, SiTailwindcss } from "react-icons/si";
 
 
 
@@ -43,6 +44,18 @@ const techStack = [
 ];
 
 
+const floatingTech = [
+  { name: "Java", icon: <FaJava />, color: "text-orange-400" },
+  { name: "React", icon: <FaReact />, color: "text-cyan-400" },
+  { name: "JavaScript", icon: <SiJavascript />, color: "text-yellow-400" },
+  { name: "Node.js", icon: <FaNodeJs />, color: "text-green-400" },
+  { name: "MongoDB", icon: <SiMongodb />, color: "text-green-500" },
+  { name: "HTML5", icon: <FaHtml5 />, color: "text-orange-500" },
+  { name: "CSS3", icon: <FaCss3Alt />, color: "text-blue-400" },
+  { name: "Express", icon: <SiExpress />, color: "text-white" },
+  { name: "Tailwind", icon: <SiTailwindcss />, color: "text-cyan-300" },
+];
+
 export default function Home() {
   const stats = [
     {
@@ -64,13 +77,22 @@ export default function Home() {
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#080b16] text-white px-5 sm:px-8 py-24 flex items-center">
-      
-      {/* Background gradients */}
-      <div className="absolute top-10 left-0 w-72 h-72 bg-blue-600/20 rounded-full blur-[130px] animate-pulse pointer-events-none" />
 
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-600/20 rounded-full blur-[140px] animate-pulse pointer-events-none" />
+      {/* Purple Cosmic Background Animation */}
+      <div className="cosmic-bg" aria-hidden="true">
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-blue-500/5 rounded-full pointer-events-none" />
+        {/* Twinkling stars */}
+        <div className="cosmic-star-layer stars-one" />
+        <div className="cosmic-star-layer stars-two" />
+
+        {/* Purple light spreading from portal */}
+        <div className="cosmic-light-rays" />
+
+
+        {/* Subtle background grid on right */}
+        <div className="cosmic-grid" />
+
+      </div>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
 
@@ -78,7 +100,11 @@ export default function Home() {
         <div className="space-y-7 animate-[fadeInUp_0.8s_ease-out_both]">
 
           {/* Welcome badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-400/30 bg-blue-500/10 text-blue-300 text-sm shadow-lg shadow-blue-500/5">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full
+border border-blue-400/30 bg-blue-500/10 text-blue-300 text-sm
+shadow-lg shadow-blue-500/5 hover:border-blue-400/70
+hover:shadow-blue-500/20 hover:scale-105
+transition-all duration-300">
             <Sparkles size={16} className="animate-pulse" />
             Welcome to my portfolio
             <span className="w-2 h-2 bg-green-400 rounded-full animate-ping ml-1" />
@@ -90,9 +116,9 @@ export default function Home() {
               Hello, I'm
             </p>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight animate-[fadeInUp_1s_ease-out_both]">
               SAMPA {" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 animate-gradient">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-[length:200%_auto] animate-gradient">
                 NAYAK
               </span>
             </h1>
@@ -172,21 +198,21 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-4 pt-2">
 
             {/* View Resume */}
-<a
-  href="/Sampa-Nayak-Resume.pdf"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="group flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 font-semibold"
->
-  <FileText size={18} className="group-hover:rotate-6 transition-transform duration-300" />
-  View Resume
-  <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-</a>
+            <a
+              href="/Sampa-Nayak-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group shrink-0 flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 font-semibold"
+            >
+              <FileText size={18} className="group-hover:rotate-6 transition-transform duration-300" />
+              View Resume
+              <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            </a>
 
             {/* Explore Projects */}
             <Link
               to="/project"
-              className="group flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300"
+              className="group shrink-0 flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300"
             >
               Explore My Projects
               <ArrowUpRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -195,7 +221,7 @@ export default function Home() {
             {/* Contact Me */}
             <Link
               to="/contact"
-              className="group flex items-center gap-2 px-6 py-3.5 rounded-xl border border-gray-600 hover:border-blue-400 hover:bg-blue-500/10 hover:text-blue-300 hover:-translate-y-1 transition-all duration-300 font-semibold"
+              className="group shrink-0 flex items-center gap-2 px-6 py-3.5 rounded-xl border border-gray-600 hover:border-blue-400 hover:bg-blue-500/10 hover:text-blue-300 hover:-translate-y-1 transition-all duration-300 font-semibold"
             >
               Contact Me
               <ArrowRight
@@ -312,6 +338,33 @@ export default function Home() {
               </div>
 
             </div>
+
+
+            {/* Floating Programming Language Icons */}
+{floatingTech.map((tech, index) => {
+  const positions = [
+    "top-0 left-1/2 -translate-x-1/2",
+    "top-[15%] right-0",
+    "top-1/2 -right-10 -translate-y-1/2",
+    "bottom-[15%] right-0",
+    "bottom-0 left-1/2 -translate-x-1/2",
+    "bottom-[15%] left-0",
+    "top-1/2 -left-10 -translate-y-1/2",
+    "top-[15%] left-0",
+    "top-[-5%] right-[20%]",
+  ];
+
+  return (
+    <div
+      key={tech.name}
+      title={tech.name}
+      style={{ animationDelay: `${index * 180}ms` }}
+      className={`absolute ${positions[index]} z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#151c32]/95 border border-white/15 flex items-center justify-center text-2xl ${tech.color} shadow-lg shadow-purple-500/20 backdrop-blur-md animate-[float_4s_ease-in-out_infinite] hover:scale-125 hover:border-purple-400 transition-all duration-300`}
+    >
+      {tech.icon}
+    </div>
+  );
+})}
 
             {/* Floating Java badge */}
             <div className="absolute -right-7 top-12 px-4 py-3 rounded-xl border border-blue-400/30 bg-[#151c32] shadow-xl shadow-blue-500/10 animate-[float_4s_ease-in-out_infinite]">

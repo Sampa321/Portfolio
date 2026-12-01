@@ -67,6 +67,23 @@ export default function Certificates() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#080b16] text-white px-5 sm:px-8 py-20">
 
+    {/* Background Effects */}
+
+      {/* Purple Cosmic Background Animation */}
+<div className="cosmic-bg" aria-hidden="true">
+
+  {/* Twinkling stars */}
+  <div className="cosmic-star-layer stars-one" />
+  <div className="cosmic-star-layer stars-two" />
+
+  {/* Purple glowing portal */}
+  <div className="cosmic-light-rays" />
+
+  {/* Subtle background grid */}
+  <div className="cosmic-grid" />
+
+</div>
+
       {/* Background Glow Effects */}
       <div className="absolute top-20 left-[-100px] w-72 h-72 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none animate-pulse" />
       <div className="absolute top-[40%] right-[-100px] w-80 h-80 bg-purple-600/10 rounded-full blur-[130px] pointer-events-none animate-pulse" />
