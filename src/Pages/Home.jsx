@@ -2,7 +2,7 @@
 import React from "react";
 import {
   Mail,
-  Download,
+  FileText,
   ArrowRight,
   MapPin,
   Sparkles,
@@ -64,7 +64,7 @@ export default function Home() {
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#080b16] text-white px-5 sm:px-8 py-24 flex items-center">
-
+      
       {/* Background gradients */}
       <div className="absolute top-10 left-0 w-72 h-72 bg-blue-600/20 rounded-full blur-[130px] animate-pulse pointer-events-none" />
 
@@ -171,15 +171,17 @@ export default function Home() {
           {/* Action buttons */}
           <div className="flex flex-wrap items-center gap-4 pt-2">
 
-            {/* Download Resume */}
-            <a
-              href="/Sampa-Nayak-Resume.pdf"
-              download
-              className="group flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 hover:-translate-y-1 transition-all duration-300 font-semibold shadow-lg shadow-blue-500/20"
-            >
-              <Download size={18} className="group-hover:animate-bounce" />
-              Download Resume
-            </a>
+            {/* View Resume */}
+<a
+  href="/Sampa-Nayak-Resume.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/30 transition-all duration-300 font-semibold"
+>
+  <FileText size={18} className="group-hover:rotate-6 transition-transform duration-300" />
+  View Resume
+  <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+</a>
 
             {/* Explore Projects */}
             <Link

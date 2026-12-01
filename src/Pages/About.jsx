@@ -91,7 +91,7 @@ const skillCategories = [
     icon: "⚙️",
     description: "Developing server-side applications and REST APIs.",
     skills: [
-       {
+      {
         name: "Java",
         level: 85,
         image: "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
@@ -172,18 +172,18 @@ const skillCategories = [
       }
     ],
   },
-   {
-  title: "Messaging & Integration",
-  icon: "📨",
-  description: "Managing asynchronous communication between applications.",
-  skills: [
-    {
-      name: "RabbitMQ",
-      level: 50,
-      image: "https://cdn.simpleicons.org/rabbitmq/FF6600",
-    },
-  ],
-},
+  {
+    title: "Messaging & Integration",
+    icon: "📨",
+    description: "Managing asynchronous communication between applications.",
+    skills: [
+      {
+        name: "RabbitMQ",
+        level: 50,
+        image: "https://cdn.simpleicons.org/rabbitmq/FF6600",
+      },
+    ],
+  },
   {
     title: "AI & Tools",
     icon: "🤖",
@@ -357,32 +357,32 @@ const achievements = [
 
 const codingProfiles = [
   {
-  name: "GeeksforGeeks",
-  description: "800+ Problems Solved",
-  score: "1807 Score",
-  image: "https://cdn.simpleicons.org/geeksforgeeks/2F8D46",
-  url: "https://www.geeksforgeeks.org/user/sampanas3m4u/",
-  color: "hover:border-green-400/50",
-  textColor: "text-green-400",
-},
-{
-  name: "LeetCode",
-  description: "250+ Problems Solved",
-  score: "Rank: 6,43,964",
-  image: "https://cdn.simpleicons.org/leetcode/FFA116",
-  url: "https://leetcode.com/u/Sampa_Nayak1/",
-  color: "hover:border-yellow-400/50",
-  textColor: "text-yellow-400",
-},
-{
-  name: "Code360",
-  description: "840 Problems Solved",
-  score: "82450 Score",
-  image: "https://www.codingninjas.com/assets-landing/images/CNLOGO.svg",
-  url: "https://www.naukri.com/code360/profile/b418e100-3cb4-4507-8487-325d51d979be",
-  color: "hover:border-purple-400/50",
-  textColor: "text-purple-400",
-},
+    name: "GeeksforGeeks",
+    description: "800+ Problems Solved",
+    score: "1807 Score",
+    image: "https://cdn.simpleicons.org/geeksforgeeks/2F8D46",
+    url: "https://www.geeksforgeeks.org/user/sampanas3m4u/",
+    color: "hover:border-green-400/50",
+    textColor: "text-green-400",
+  },
+  {
+    name: "LeetCode",
+    description: "250+ Problems Solved",
+    score: "Rank: 6,43,964",
+    image: "https://cdn.simpleicons.org/leetcode/FFA116",
+    url: "https://leetcode.com/u/Sampa_Nayak1/",
+    color: "hover:border-yellow-400/50",
+    textColor: "text-yellow-400",
+  },
+  {
+    name: "Code360",
+    description: "840 Problems Solved",
+    score: "82450 Score",
+    image: "https://www.codingninjas.com/assets-landing/images/CNLOGO.svg",
+    url: "https://www.naukri.com/code360/profile/b418e100-3cb4-4507-8487-325d51d979be",
+    color: "hover:border-purple-400/50",
+    textColor: "text-purple-400",
+  },
 ];
 
 // ================= REUSABLE SECTION TITLE =================
@@ -698,11 +698,12 @@ export default function About() {
 
             <a
               href="/Sampa-Nayak-Resume.pdf"
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:shadow-lg hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300"
             >
-              <Download size={19} />
-              Download Resume
+              <ExternalLink size={19} />
+              View Resume
             </a>
           </div>
         </div>
@@ -818,36 +819,36 @@ export default function About() {
                   </p>
 
                   {/* Project Details */}
-          {item.projectName && (
-            <div className="mt-6">
-              <h4 className="text-lg font-semibold text-white mb-3">
-                Project: {item.projectName}
-              </h4>
+                  {item.projectName && (
+                    <div className="mt-6">
+                      <h4 className="text-lg font-semibold text-white mb-3">
+                        Project: {item.projectName}
+                      </h4>
 
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={item.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-purple-500/20 hover:border-purple-500/40 hover:text-white transition-all duration-300"
-                >
-                  <FaGithub size={17} />
-                  GitHub Repository
-                  <ExternalLink size={14} />
-                </a>
+                      <div className="flex flex-wrap gap-3">
+                        <a
+                          href={item.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-purple-500/20 hover:border-purple-500/40 hover:text-white transition-all duration-300"
+                        >
+                          <FaGithub size={17} />
+                          GitHub Repository
+                          <ExternalLink size={14} />
+                        </a>
 
-                <a
-                  href={item.liveDemoLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 hover:bg-purple-500 hover:text-white transition-all duration-300"
-                >
-                  <ExternalLink size={17} />
-                  Live Demo
-                </a>
-              </div>
-            </div>
-          )}
+                        <a
+                          href={item.liveDemoLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 hover:bg-purple-500 hover:text-white transition-all duration-300"
+                        >
+                          <ExternalLink size={17} />
+                          Live Demo
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -1125,12 +1126,12 @@ export default function About() {
             </p>
 
             <a
-              href="mailto:sampanayak987@gmail.com"
-              className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 font-semibold"
-            >
-              Let's Connect
-              <ExternalLink size={17} />
-            </a>
+  href="mailto:sampanayak987@gmail.com"
+  className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 font-semibold"
+>
+  Let's Connect
+  <Mail size={18} />
+</a>
           </div>
         </div>
 

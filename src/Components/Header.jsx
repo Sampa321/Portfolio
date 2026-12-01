@@ -8,6 +8,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+
 export default function Header() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,19 +75,48 @@ export default function Header() {
           ))}
         </div>
 
-        {/* GitHub Button */}
-        <div className="hidden lg:block">
-          <a
-            href="https://github.com/Sampa321"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-1 transition-all duration-300"
-          >
-            <Code2 size={17} />
-            GitHub
-            <ArrowUpRight size={15} />
-          </a>
-        </div>
+        {/* GitHub & LinkedIn Buttons */}
+<div className="hidden lg:flex items-center gap-3">
+
+  {/* GitHub */}
+  <a
+    href="https://github.com/Sampa321"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="GitHub Profile"
+    title="GitHub"
+    className="group w-11 h-11 flex items-center justify-center rounded-xl
+    bg-white/5 border border-white/10
+    hover:bg-blue-500/15 hover:border-blue-400/50
+    hover:-translate-y-1 hover:scale-110
+    transition-all duration-300 shadow-lg hover:shadow-blue-500/20"
+  >
+    <img
+      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+      alt="GitHub"
+      className="w-6 h-6 invert group-hover:scale-110 transition-transform duration-300"
+    />
+  </a>
+{/* LinkedIn */}
+<a
+  href="https://www.linkedin.com/in/sampa-nayak-5486a235a/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="LinkedIn Profile"
+  title="LinkedIn"
+  className="group w-11 h-11 flex items-center justify-center rounded-xl
+  bg-white/5 border border-white/10 text-white
+  hover:bg-blue-500/15 hover:border-blue-400/50
+  hover:-translate-y-1 hover:scale-110
+  transition-all duration-300 shadow-lg hover:shadow-blue-500/20"
+>
+  <FaLinkedin
+    size={25}
+    className="group-hover:scale-125 transition-transform duration-300"
+  />
+</a>
+
+</div>
 
         {/* Mobile Menu Button */}
         <button
